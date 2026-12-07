@@ -1,0 +1,20 @@
+@startuml
+skinparam shadowing false
+start
+:Utilizatorul modifica nota;
+:Salvarea locala criptata;
+if (Exista conexiune la internet?) then (Da)
+:Autentificarea cu token;
+:Trimiterea modificarilor criptate;
+if (Exista conflict de versiuni?) then (Da)
+:Alegerea versiunii pastrate;
+endif
+:Salvarea in cloud;
+:Descarcarea modificarilor de pe alte dispozitive;
+:Actualizarea starii Sincronizat;
+else (Nu)
+:Adaugarea in coada offline;
+:Afisarea starii In asteptare;
+endif
+stop
+@enduml
